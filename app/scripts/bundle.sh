@@ -65,6 +65,11 @@ make_app() {
   if [ -n "$icon" ]; then
     cp "$icon" "$app/Contents/Resources/$(basename "$icon")"
   fi
+  # Include bundled translations. SwiftUI's Text and Button literals use
+  # Localizable.strings automatically when the user's macOS language matches.
+  if [ -d "Sources/FreefallApp/ru.lproj" ]; then
+    cp -R "Sources/FreefallApp/ru.lproj" "$app/Contents/Resources/"
+  fi
   printf 'APPL????' > "$app/Contents/PkgInfo"
   if [ -n "$SIGN_ID" ]; then
     sign --force --options runtime "$TIMESTAMP" --entitlements "$ents" --sign "$SIGN_ID" "$app"
